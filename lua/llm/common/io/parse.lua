@@ -265,7 +265,9 @@ function io_parse.GetOutput(opts)
 
     if not succ then
       while waiting_state.box do
-        waiting_state.timer:close()
+        if not waiting_state.timer:is_closing() then
+          waiting_state.timer:close()
+        end
         waiting_state.box:unmount()
         waiting_state.box = nil
       end
